@@ -1,0 +1,17 @@
+{
+  "name": "StructuRad Sketch",
+  "short_name": "Sketch",
+  "description": "Appunti di reparto per metodica e distretto, da trasformare in bozze per StructuRad.",
+  "lang": "it",
+  "start_url": "./#/note",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6FA",
+  "theme_color": "#0A1628",
+  "icons": [
+    { "src": "assets/img/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

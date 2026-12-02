@@ -1,0 +1,6 @@
+.claude/
+.vscode/
+.env*
+*.txt
+!robots.txt
+strumenti/out/
