@@ -3,6 +3,7 @@
 App per il telefono, parte di StructuRad: appunti di reparto divisi per **metodica → distretto**, da trasformare in bozze per le sezioni del sito (per la RM: MRInsight su `rm.structurad.it`).
 
 - Indirizzo previsto: `https://sketch.structurad.it` (installabile sulla schermata Home, funziona anche senza rete).
+- Pagina di installazione: `https://sketch.structurad.it/installa/`, collegata dal portale («Scarica l'app»). Su Android, Chrome ed Edge mostra il pulsante del browser; su iPhone i passi con Safari; se l'app è già installata porta dritti all'app.
 - Sito statico (HTML, CSS, moduli JS, nessuna build), pubblicato con GitHub Pages.
 - Stesso progetto Supabase e stesso account di MRInsight: email, password e codice dell'app authenticator.
 - **Niente dati dei pazienti.** L'app avvisa se il testo sembra contenere date complete, numeri d'accesso, codici fiscali o nomi.
@@ -23,6 +24,7 @@ In futuro si potranno attivare le bozze automatiche con l'API (Edge Function `sk
 
 ```
 index.html               guscio dell'app, CSP rigorosa (nessuno script inline)
+installa/index.html      pagina di installazione (assets/js/installa.js, assets/css/installa.css)
 manifest.webmanifest     installazione sulla schermata Home
 sw.js                    funzionamento offline (interfaccia in cache, dati sempre dalla rete)
 assets/css/sketch.css

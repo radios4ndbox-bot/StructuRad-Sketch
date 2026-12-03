@@ -1,0 +1,23 @@
+/* ══════════════ Sketch · pagina di installazione ══════════════ */
+.installa{display:flex; flex-direction:column; min-height:100vh;}
+.inst{flex:1; width:100%; max-width:440px; margin:0 auto; padding:calc(40px + var(--alto)) 20px 24px; text-align:center;}
+.inst-icona{display:block; margin:0 auto 18px; border-radius:22px; box-shadow:0 18px 40px -22px rgba(10,22,40,.6);}
+.inst-titolo{margin:0; font-family:var(--sans); font-weight:300; font-size:30px; color:var(--ink);}
+.inst-titolo b{font-weight:600; color:var(--accent);}
+.inst-sketch{display:inline-block; font-family:var(--mano); font-weight:700; font-size:38px; line-height:1; color:var(--sky); transform:rotate(-4deg) translateY(2px);}
+.inst-sotto{margin:12px auto 26px; max-width:340px; font-size:15px; line-height:1.55; color:var(--muted);}
+.inst-box{margin:0 0 16px; padding:18px; border:1px solid var(--border); border-radius:16px; background:var(--carta); text-align:left;
+  box-shadow:0 14px 34px -28px rgba(10,22,40,.5);}
+.inst-box h2{margin:0 0 10px; font-size:15px; font-weight:600; color:var(--ink);}
+.inst-box p{margin:0 0 12px; font-size:14px; line-height:1.5;}
+.inst-box p:last-child{margin-bottom:0;}
+.inst-btn{width:100%; margin-bottom:10px; text-decoration:none;}
+.inst-nota{font-size:12.5px !important; color:var(--muted);}
+.inst-passi{margin:0; padding-left:22px; font-size:14px; line-height:1.6;}
+.inst-passi li{margin-bottom:6px;}
+.inst-ico{display:inline-grid; place-items:center; width:22px; height:22px; vertical-align:-5px; color:var(--sky);}
+.inst-ico svg{width:18px; height:18px;}
+.inst-indirizzo{font-family:var(--mono); font-size:14px !important; padding:10px 12px; border-radius:10px; background:var(--accent-bg); color:var(--accent); text-align:center;}
+.inst-accesso{margin:20px 0 10px; font-size:12.5px; line-height:1.5; color:var(--muted);}
+.inst-link{font-size:13.5px;}
+.inst-piede{padding:14px 20px calc(14px + var(--basso)); text-align:center; font-size:11px; color:var(--faint);}

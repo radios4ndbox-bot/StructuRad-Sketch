@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Installa StructuRad Sketch</title>
+<meta name="description" content="Installa StructuRad Sketch sul telefono: appunti di reparto per metodica e distretto.">
+<meta name="theme-color" content="#0A1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sketch">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="../assets/img/structurad-logo.svg">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/css/sketch.css">
+<link rel="stylesheet" href="../assets/css/installa.css">
+</head>
+<body class="installa">
+
+<main class="inst">
+  <img class="inst-icona" src="../assets/img/icona-192.png" alt="" width="96" height="96">
+  <h1 class="inst-titolo">Structu<b>Rad</b> <span class="inst-sketch">Sketch</span></h1>
+  <p class="inst-sotto">Appunti di reparto per metodica e distretto, sempre a portata di mano. Funziona anche senza rete.</p>
+
+  <section class="inst-box" id="giaInstallata" hidden>
+    <p>Sketch è già installata su questo dispositivo.</p>
+    <a class="btn primario inst-btn" href="../#/note">Apri Sketch</a>
+  </section>
+
+  <section class="inst-box" id="pulsanteInstalla" hidden>
+    <button class="btn primario inst-btn" type="button" id="btnInstalla">Installa l'app</button>
+    <p class="inst-nota">Gratis, nessuno store: l'app si aggiunge alla schermata Home.</p>
+  </section>
+
+  <section class="inst-box" id="passiIphone" hidden>
+    <h2>Su iPhone e iPad</h2>
+    <ol class="inst-passi">
+      <li>Apri questa pagina in <b>Safari</b>.</li>
+      <li>Tocca <b>Condividi</b> <span class="inst-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/></svg></span> in basso.</li>
+      <li>Scegli <b>Aggiungi alla schermata Home</b>, poi <b>Aggiungi</b>.</li>
+    </ol>
+  </section>
+
+  <section class="inst-box" id="passiAndroid" hidden>
+    <h2>Su Android</h2>
+    <ol class="inst-passi">
+      <li>Apri questa pagina in <b>Chrome</b>.</li>
+      <li>Tocca il menu <b>⋮</b> in alto a destra.</li>
+      <li>Scegli <b>Installa app</b> (o <b>Aggiungi a schermata Home</b>).</li>
+    </ol>
+  </section>
+
+  <section class="inst-box" id="passiPc" hidden>
+    <h2>Sketch è pensata per il telefono</h2>
+    <p>Apri questo indirizzo dal browser del telefono e segui le istruzioni:</p>
+    <p class="inst-indirizzo">sketch.structurad.it/installa</p>
+    <p class="inst-nota">Sul PC puoi installarla da Chrome o Edge con l'icona di installazione nella barra degli indirizzi.</p>
+  </section>
+
+  <p class="inst-accesso">Si entra con l'account StructuRad di MRInsight: email, password e codice dell'app authenticator.</p>
+  <a class="inst-link" href="../#/note">Oppure usala nel browser</a>
+</main>
+
+<footer class="inst-piede">© 2026 StructuRad. All rights reserved. Powered by RadioPako.</footer>
+
+<script src="../assets/js/installa.js"></script>
+</body>
+</html>

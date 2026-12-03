@@ -11,7 +11,7 @@ export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_AQsLs05zBJt1h9anRyaHDQ_p
 
 export const APP = {
   nome: 'StructuRad Sketch',
-  versione: '0.1.0',
+  versione: '0.1.1',
 };
 
 // Dove si incolla il testo preparato per Claude (sul telefono apre l'app Claude, se installata).
