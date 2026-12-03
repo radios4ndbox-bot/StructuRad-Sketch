@@ -1,4 +1,5 @@
-// Accesso: email + password + codice TOTP (lo stesso account e lo stesso authenticator di MRInsight).
+// Accesso: email + password (lo stesso account di MRInsight). Il codice TOTP serve solo se il
+// database non ha ancora la migrazione 0008 (prima il secondo fattore era sempre obbligatorio).
 
 import { sb, STORAGE_KEY, FLAG_TELEFONO } from './sb.js';
 
@@ -33,7 +34,7 @@ export async function verificaCodice(factorId, code) {
   if (error) throw error;
 }
 
-/** La sessione è abilitata a leggere e scrivere? (stessa regola delle policy: secondo fattore, chiave non revocata) */
+/** La sessione è abilitata a leggere e scrivere? (stessa regola delle policy: password o PC approvato, chiave non revocata) */
 export async function accessoForte() {
   const { data, error } = await sb.rpc('accesso_forte');
   if (error) return false;

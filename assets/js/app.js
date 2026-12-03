@@ -85,28 +85,26 @@ async function controllaAccesso() {
   try { sessione = await auth.sessioneCorrente(); } catch (_) { sessione = null; }
   if (!sessione) { vistaAccesso(); return false; }
 
-  let liv;
-  try { liv = await auth.livello(); } catch (_) { liv = null; }
-  if (!liv || liv.currentLevel !== 'aal2') {
-    if (!navigator.onLine) { vistaAccesso('Serve la rete per completare l\'accesso.'); return false; }
-    try {
-      const f = await auth.fattoreTotp();
-      if (f) { vistaCodice(f.id); return false; }
-    } catch (e) { vistaAccesso(messaggioErrore(e)); return false; }
-    await auth.esci();
-    vistaAccesso('Questo account non ha il secondo fattore: attivalo prima in MRInsight (Sicurezza).');
-    return false;
-  }
-
+  // per entrare bastano email e password (il codice dell'authenticator serve solo per le
+  // impostazioni avanzate di MRInsight). Il database lo conferma con accesso_forte().
   if (!stato.utente || stato.utente.id !== sessione.user.id) {
-    stato.utente = { id: sessione.user.id, email: sessione.user.email };
-    await archivio.controllaUtente(stato.utente.id);
     if (navigator.onLine && !(await auth.accessoForte())) {
+      // database ancora senza la migrazione 0008: chiede il codice come prima
+      let liv = null;
+      try { liv = await auth.livello(); } catch (_) { liv = null; }
+      if (liv && liv.currentLevel !== 'aal2') {
+        try {
+          const f = await auth.fattoreTotp();
+          if (f) { vistaCodice(f.id); return false; }
+        } catch (e) { vistaAccesso(messaggioErrore(e)); return false; }
+      }
       // es. telefono chiave revocato in MRInsight
       await esci();
       vistaAccesso('Accesso non più valido: entra di nuovo.');
       return false;
     }
+    stato.utente = { id: sessione.user.id, email: sessione.user.email };
+    await archivio.controllaUtente(stato.utente.id);
     sincronizzaInSilenzio();
   }
   document.getElementById('menuUtente').textContent = stato.utente.email || '';

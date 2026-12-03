@@ -46,7 +46,7 @@ export function messaggioErrore(err) {
   if (codice === 'mfa_verification_failed' || m.includes('invalid totp') || m.includes('invalid mfa')) return 'Codice non valido o scaduto. Controlla che l\'ora del telefono sia automatica.';
   if (codice === 'mfa_challenge_expired' || (m.includes('challenge') && m.includes('expired'))) return 'Richiesta scaduta: inserisci un nuovo codice.';
   if (err.status === 429 || codice === 'over_request_rate_limit' || m.includes('rate limit')) return 'Troppi tentativi: attendi qualche minuto.';
-  if (codice === '42501' || codice === 'insufficient_aal' || m.includes('aal2') || m.includes('row-level security')) return 'Serve l\'accesso con il secondo fattore.';
+  if (codice === '42501' || codice === 'insufficient_aal' || m.includes('aal2') || m.includes('row-level security')) return 'Accesso non più valido: entra di nuovo.';
   if (m.includes('failed to fetch') || m.includes('network') || m.includes('load failed')) return 'Rete non disponibile: riprova quando torna il campo.';
   return err.message || String(err);
 }

@@ -4,14 +4,14 @@
 //   - l'URL del progetto Supabase (lo stesso di MRInsight)
 //   - la chiave PUBLISHABLE (sb_publishable_...)
 // MAI la chiave secret né una chiave di Anthropic.
-// La sicurezza delle note dipende dalla RLS + secondo fattore (aal2), non da questi valori.
+// La sicurezza delle note dipende dalla RLS (solo le proprie righe, solo con un accesso valido), non da questi valori.
 
 export const SUPABASE_URL = 'https://dtciqxgfewjgtbsgfmsh.supabase.co';
 export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_AQsLs05zBJt1h9anRyaHDQ_p98taGfC';
 
 export const APP = {
   nome: 'StructuRad Sketch',
-  versione: '0.1.2',
+  versione: '0.1.3',
 };
 
 // Dove si incolla il testo preparato per Claude (sul telefono apre l'app Claude, se installata).

@@ -5,7 +5,7 @@ App per il telefono, parte di StructuRad: appunti di reparto divisi per **metodi
 - Indirizzo previsto: `https://sketch.structurad.it` (installabile sulla schermata Home, funziona anche senza rete).
 - Pagina di installazione: `https://sketch.structurad.it/installa/`, collegata dal portale («Scarica l'app»). Su Android, Chrome ed Edge mostra il pulsante del browser; su iPhone i passi con Safari; se l'app è già installata porta dritti all'app.
 - Sito statico (HTML, CSS, moduli JS, nessuna build), pubblicato con GitHub Pages.
-- Stesso progetto Supabase e stesso account di MRInsight: email, password e codice dell'app authenticator.
+- Stesso progetto Supabase e stesso account di MRInsight: si entra con email e password (il codice dell'app authenticator serve solo per le impostazioni avanzate di MRInsight).
 - **Niente dati dei pazienti.** L'app avvisa se il testo sembra contenere date complete, numeri d'accesso, codici fiscali o nomi.
 
 ## Come si usa
