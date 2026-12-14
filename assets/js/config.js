@@ -11,7 +11,7 @@ export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_AQsLs05zBJt1h9anRyaHDQ_p
 
 export const APP = {
   nome: 'StructuRad Sketch',
-  versione: '0.1.3',
+  versione: '0.1.4',
 };
 
 // Dove si incolla il testo preparato per Claude (sul telefono apre l'app Claude, se installata).
@@ -24,7 +24,7 @@ export const METODICHE = [
     id: 'rm', sigla: 'RM', nome: 'Risonanza magnetica',
     distretti: [
       ['neuro', 'Neuro'], ['rachide', 'Rachide'], ['spalla', 'Spalla'], ['gomito-polso', 'Gomito, polso e mano'],
-      ['cuore', 'Cuore'], ['fegato', 'Fegato e vie biliari'], ['pancreas', 'Pancreas'], ['reni', 'Reni'],
+      ['seno', 'Seno'], ['cuore', 'Cuore'], ['fegato', 'Fegato e vie biliari'], ['pancreas', 'Pancreas'], ['reni', 'Reni'],
       ['pelvi', 'Pelvi'], ['anca', 'Anca'], ['ginocchio', 'Ginocchio'], ['caviglia', 'Caviglia e piede'],
     ],
   },
