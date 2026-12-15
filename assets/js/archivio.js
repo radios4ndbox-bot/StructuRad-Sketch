@@ -9,7 +9,7 @@
 import { sb } from './sb.js';
 
 const DB = 'structurad-sketch';
-const VERSIONE = 1;
+const VERSIONE = 2; // 2: archivio «diario» per il Journal
 const CAMPI = ['id', 'metodica', 'distretto', 'tipo', 'testo', 'stato', 'created_at'];
 const LIMITE_SCARICO = 1000;
 
@@ -23,6 +23,7 @@ function apri() {
         const db = r.result;
         if (!db.objectStoreNames.contains('note')) db.createObjectStore('note', { keyPath: 'id' });
         if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'k' });
+        if (!db.objectStoreNames.contains('diario')) db.createObjectStore('diario', { keyPath: 'id' });
       };
       r.onsuccess = () => ok(r.result);
       r.onerror = () => ko(r.error);
@@ -112,6 +113,7 @@ export async function elimina(id) {
 /** Svuota tutto (all'uscita o se cambia utente). */
 export async function svuota() {
   await tx('note', 'readwrite', (s) => { s.clear(); });
+  await tx('diario', 'readwrite', (s) => { s.clear(); });
   await tx('meta', 'readwrite', (s) => { s.clear(); });
 }
 
@@ -184,8 +186,104 @@ async function eseguiSincronizzazione() {
     const sparite = [...locali.values()].filter((n) => n.sync === 'ok' && !sulServer.has(n.id)).map((n) => n.id);
     if (sparite.length) await togli(sparite);
   }
+  await sincronizzaDiario();
   await scriviMeta('ultimaSincronizzazione', new Date().toISOString());
   return { inviate: daInviare.length, eliminate: daEliminare.length, scaricate: data.length };
 }
 
 export const ultimaSincronizzazione = () => leggiMeta('ultimaSincronizzazione');
+
+// ─────────────── Journal (diario per giorno) ───────────────
+// Stessa logica delle note: id dal telefono, campo «sync», Supabase vince sulle righe allineate.
+// Se la tabella sketch_diario non c'è ancora (migrazione 0011 da eseguire), il Journal resta sul telefono.
+
+const CAMPI_DIARIO = ['id', 'giorno', 'tipo', 'testo', 'fatto', 'created_at'];
+const tutteDiario = () => tx('diario', 'readonly', async (s, fine) => fine(await richiesta(s.getAll())));
+const mettiDiario = (righe) => tx('diario', 'readwrite', (s) => { righe.forEach((r) => s.put(r)); });
+const togliDiario = (ids) => tx('diario', 'readwrite', (s) => { ids.forEach((id) => s.delete(id)); });
+
+/** Voci visibili del Journal; con «giorno» solo quelle di quel giorno (YYYY-MM-DD). */
+export async function voci(giorno = null) {
+  return (await tutteDiario())
+    .filter((v) => v.sync !== 'da_eliminare' && (!giorno || v.giorno === giorno))
+    .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+}
+
+export async function nuovaVoce({ giorno, tipo, testo }) {
+  const ora = new Date().toISOString();
+  const v = { id: crypto.randomUUID(), giorno, tipo, testo, fatto: false, created_at: ora, updated_at: ora, sync: 'da_inviare', inviata: false };
+  await mettiDiario([v]);
+  return v;
+}
+
+export async function cambiaVoce(id, cambi) {
+  const v = (await tutteDiario()).find((x) => x.id === id);
+  if (!v) return null;
+  const nuova = { ...v, ...cambi, updated_at: new Date().toISOString(), sync: 'da_inviare' };
+  await mettiDiario([nuova]);
+  return nuova;
+}
+
+export async function togliVoce(id) {
+  const v = (await tutteDiario()).find((x) => x.id === id);
+  if (!v) return;
+  if (!v.inviata) await togliDiario([id]);
+  else await mettiDiario([{ ...v, sync: 'da_eliminare' }]);
+}
+
+/** Il turno è una voce di tipo «turno», una per giorno: la sostituisce o la toglie. */
+export async function impostaTurno(giorno, turno) {
+  const esistente = (await voci(giorno)).find((v) => v.tipo === 'turno');
+  if (esistente && !turno) return togliVoce(esistente.id);
+  if (esistente) return cambiaVoce(esistente.id, { testo: turno });
+  if (turno) return nuovaVoce({ giorno, tipo: 'turno', testo: turno });
+  return null;
+}
+
+export const diarioSoloLocale = () => leggiMeta('diarioSoloLocale');
+
+const tabellaMancante = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' || /sketch_diario/.test(e.message || ''));
+
+async function sincronizzaDiario() {
+  try {
+    const tutte = await tutteDiario();
+    const daInviare = tutte.filter((v) => v.sync === 'da_inviare');
+    if (daInviare.length) {
+      const righe = daInviare.map((v) => Object.fromEntries(CAMPI_DIARIO.map((c) => [c, v[c] ?? null])));
+      const { error } = await sb.from('sketch_diario').upsert(righe, { onConflict: 'id' });
+      if (error) throw error;
+      const adesso = await tutteDiario();
+      await mettiDiario(adesso.filter((v) => daInviare.some((d) => d.id === v.id && d.updated_at === v.updated_at))
+        .map((v) => ({ ...v, sync: 'ok', inviata: true })));
+    }
+    const daEliminare = tutte.filter((v) => v.sync === 'da_eliminare').map((v) => v.id);
+    if (daEliminare.length) {
+      const { error } = await sb.from('sketch_diario').delete().in('id', daEliminare);
+      if (error) throw error;
+      await togliDiario(daEliminare);
+    }
+    const { data, error } = await sb.from('sketch_diario')
+      .select('id, giorno, tipo, testo, fatto, created_at, updated_at')
+      .order('giorno', { ascending: false })
+      .limit(LIMITE_SCARICO * 3);
+    if (error) throw error;
+    const locali = new Map((await tutteDiario()).map((v) => [v.id, v]));
+    await mettiDiario(data.filter((r) => { const l = locali.get(r.id); return !l || l.sync === 'ok'; })
+      .map((r) => ({ ...r, sync: 'ok', inviata: true })));
+    if (data.length < LIMITE_SCARICO * 3) {
+      const sulServer = new Set(data.map((r) => r.id));
+      const sparite = [...locali.values()].filter((v) => v.sync === 'ok' && !sulServer.has(v.id)).map((v) => v.id);
+      if (sparite.length) await togliDiario(sparite);
+    }
+    await scriviMeta('diarioSoloLocale', false);
+  } catch (e) {
+    if (tabellaMancante(e)) { await scriviMeta('diarioSoloLocale', true); return; }
+    throw e;
+  }
+}
+
+/** Quante voci del Journal aspettano di partire (per l'indicatore in alto). */
+export async function vociDaInviare() {
+  if (await leggiMeta('diarioSoloLocale')) return 0;
+  return (await tutteDiario()).filter((v) => v.sync !== 'ok').length;
+}

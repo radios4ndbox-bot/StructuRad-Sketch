@@ -28,6 +28,11 @@ export async function inserisciLogo(contenitore, { disegna = false } = {}) {
   }
 }
 
+/** Ritardo a scalare delle animazioni d'ingresso: la CSP non permette style="" nell'HTML, quindi si imposta da qui. */
+export function sfalsa(radice) {
+  radice.querySelectorAll('[data-i]').forEach((el) => el.style.setProperty('--i', el.dataset.i));
+}
+
 let timerAvviso = null;
 /** Messaggio breve in basso. */
 export function avviso(testo, { errore = false, durata = 2600 } = {}) {

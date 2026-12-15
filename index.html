@@ -8,16 +8,16 @@
 <meta name="robots" content="noindex, nofollow">
 <title>StructuRad Sketch</title>
 <meta name="description" content="Appunti di reparto per metodica e distretto, da trasformare in bozze per StructuRad.">
-<meta name="theme-color" content="#0A1628">
+<meta name="theme-color" content="#FBF8F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="assets/img/structurad-logo.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap">
 <link rel="stylesheet" href="assets/css/sketch.css">
 </head>
 <body>
@@ -44,9 +44,14 @@
 <main class="vista" id="vista" aria-live="polite"></main>
 
 <nav class="schede" id="schede" hidden>
+  <span class="schede-pillola" id="schedePillola" aria-hidden="true"></span>
   <a href="#/note" data-scheda="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
     <span>Note</span>
+  </a>
+  <a href="#/journal" data-scheda="journal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M8 17h2"/></svg>
+    <span>Journal</span>
   </a>
   <a class="schede-nuova" href="#/nuova" aria-label="Nuova nota">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>

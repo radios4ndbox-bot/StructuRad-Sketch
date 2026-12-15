@@ -5,8 +5,9 @@ import { sb, messaggioErrore, suTelefono, impostaTelefono } from './sb.js';
 import * as auth from './auth.js';
 import * as archivio from './archivio.js';
 import * as claude from './claude.js';
+import { vistaJournal, ridisegnaSeAperto } from './diario.js';
 import { metodica, nomeDistretto, nomeTipo, nomeStato, datiSospetti } from './dati.js';
-import { esc, inserisciLogo, avviso, copiaTesto, leggiAppunti, quando, ICONE } from './ui.js';
+import { esc, inserisciLogo, avviso, copiaTesto, leggiAppunti, quando, ICONE, sfalsa } from './ui.js';
 
 const vista = document.getElementById('vista');
 const schede = document.getElementById('schede');
@@ -222,7 +223,7 @@ async function esci() {
 
 async function aggiornaRete() {
   if (!stato.utente) { statoRete.hidden = true; return; }
-  const inAttesa = await archivio.quanteDaInviare().catch(() => 0);
+  const inAttesa = (await archivio.quanteDaInviare().catch(() => 0)) + (await archivio.vociDaInviare().catch(() => 0));
   const offline = !navigator.onLine;
   statoRete.hidden = !offline && !inAttesa;
   statoRete.classList.toggle('offline', offline);
@@ -242,6 +243,7 @@ async function sincronizzaInSilenzio() {
   // aggiorna la vista se mostra delle note
   const rotta = location.hash.split('/')[1] || 'note';
   if (['note', 'nota'].includes(rotta) && !vista.querySelector('textarea, input.cerca:focus')) instrada({ silenziosa: true });
+  if (rotta === 'journal') ridisegnaSeAperto();
 }
 
 async function sincronizzaConAvviso() {
@@ -262,9 +264,30 @@ async function instrada({ silenziosa = false } = {}) {
   if (!(await controllaAccesso())) return;
   mostraNavigazione(true);
   const [, rotta = 'note', param = ''] = location.hash.split('/');
-  schede.querySelectorAll('[data-scheda]').forEach((a) => a.classList.toggle('attiva', a.dataset.scheda === (rotta === 'bozza' ? 'bozze' : rotta)));
+  schede.querySelectorAll('[data-scheda]').forEach((a) => a.classList.toggle('attiva', a.dataset.scheda === (rotta === 'bozza' ? 'bozze' : rotta === 'nota' ? 'note' : rotta)));
+  muoviPillola();
   if (!silenziosa) window.scrollTo(0, 0);
   if (rotta !== 'note') { stato.modoScelta = false; stato.scelta.clear(); }
+  const n = ++giro;
+  await disegnaRotta(rotta, param);
+  if (!silenziosa && n === giro) entraVista();
+}
+
+let giro = 0;
+
+/** La pillola gialla scivola sotto la scheda attiva. */
+function muoviPillola() {
+  const p = document.getElementById('schedePillola');
+  const a = schede.querySelector('[data-scheda].attiva');
+  p.classList.toggle('visibile', Boolean(a));
+  if (!a) return;
+  requestAnimationFrame(() => {
+    p.style.width = `${a.offsetWidth}px`;
+    p.style.transform = `translateX(${a.offsetLeft}px)`;
+  });
+}
+window.addEventListener('resize', muoviPillola);
+function disegnaRotta(rotta, param) {
   switch (rotta) {
     case 'nuova': return vistaModulo();
     case 'modifica': return vistaModulo(param);
@@ -272,8 +295,16 @@ async function instrada({ silenziosa = false } = {}) {
     case 'claude': return vistaClaude(param.split(',').filter(Boolean));
     case 'bozze': return vistaBozze();
     case 'bozza': return vistaBozza(param);
+    case 'journal': return vistaJournal(vista, param);
     default: return vistaNote();
   }
+}
+
+/** Ogni schermata entra con una breve dissolvenza dal basso (niente se si chiede meno movimento). */
+function entraVista() {
+  vista.classList.remove('vista-entra');
+  void vista.offsetWidth;
+  vista.classList.add('vista-entra');
 }
 
 const tornaIndietro = (href, titolo) => `
@@ -314,13 +345,14 @@ async function vistaNote() {
     <input class="cerca" type="search" placeholder="Cerca nel testo" value="${esc(f.q)}" aria-label="Cerca nel testo">
     ${stato.modoScelta ? '<p class="info">Scegli le note da trasformare in una bozza: stessa metodica e stesso distretto, al massimo 10.</p>' : ''}
     <div class="lista" id="lista">
-      ${visibili.length ? visibili.map(schedaNota).join('') : vuotoNote(tutte.length)}
+      ${visibili.length ? visibili.map((n, i) => schedaNota(n, i)).join('') : vuotoNote(tutte.length)}
     </div>
     <div class="barra-scelta" id="barraScelta" hidden>
       <span id="contaScelta"></span>
       <button class="btn primario" type="button" id="preparaScelta">Prepara per Claude</button>
     </div>`;
 
+  sfalsa(vista);
   vista.querySelectorAll('[data-metodica]').forEach((b) => b.addEventListener('click', () => {
     f.metodica = b.dataset.metodica; f.distretto = ''; f.archiviate = false; vistaNote();
   }));
@@ -346,10 +378,10 @@ async function vistaNote() {
   aggiornaBarraScelta();
 }
 
-function schedaNota(n) {
+function schedaNota(n, i = 0) {
   const attesa = n.sync !== 'ok';
   return `
-    <a class="nota ${stato.scelta.has(n.id) ? 'scelta' : ''}" href="#/nota/${n.id}" data-id="${n.id}" data-testo="${esc(n.testo.toLowerCase())}">
+    <a class="nota ${stato.scelta.has(n.id) ? 'scelta' : ''}" href="#/nota/${n.id}" data-id="${n.id}" data-i="${i}" data-testo="${esc(n.testo.toLowerCase())}">
       ${stato.modoScelta ? `<span class="spunta" aria-hidden="true">${ICONE.spunta}</span>` : ''}
       <div class="nota-testa">
         <span class="nota-luogo">${esc(luogo(n))}</span>

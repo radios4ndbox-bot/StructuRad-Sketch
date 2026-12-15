@@ -2,7 +2,7 @@
 // Interfaccia: prima la rete (così gli aggiornamenti arrivano subito), poi la copia salvata se manca il campo.
 // Font di Google: prima la copia salvata. Supabase: mai in cache (dati e accesso passano sempre dalla rete).
 
-const VERSIONE = 'sketch-0.1.5';
+const VERSIONE = 'sketch-0.2.0';
 const GUSCIO = [
   './',
   'index.html',
@@ -14,6 +14,7 @@ const GUSCIO = [
   'assets/js/claude.js',
   'assets/js/config.js',
   'assets/js/dati.js',
+  'assets/js/diario.js',
   'assets/js/sb.js',
   'assets/js/ui.js',
   'assets/img/structurad-logo.svg',
