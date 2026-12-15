@@ -676,7 +676,7 @@ async function vistaBozze() {
   }
   vista.innerHTML = `
     <div class="titolo-vista"><h1>Bozze</h1></div>
-    <p class="info">Le bozze si rivedono e si pubblicano dal PC, nella sezione «Bozze da Sketch» dell'app della metodica.</p>
+    <p class="info">Le bozze si rivedono e si pubblicano dal PC, nella sezione «Da Sketch» dell'app della metodica (per la RM: MRInsight, rm.structurad.it).</p>
     <div class="lista">
       ${elenco.length ? elenco.map((b) => `
         <a class="nota" href="#/bozza/${b.id}">

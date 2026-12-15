@@ -15,7 +15,7 @@ App per il telefono, parte di StructuRad: appunti di reparto divisi per **metodi
 2. **Crea bozza** nell'elenco → scegli una o più note dello stesso distretto → **Prepara per Claude**.
 3. **Copia** → **Apri Claude** → incolla in una chat nuova → copia tutta la risposta.
 4. Torna in Sketch → **Incolla** → **Leggi la bozza** → **Salva la bozza**.
-5. La bozza si rivede e si pubblica dal PC, nella sezione «Bozze da Sketch» dell'app della metodica (in arrivo in MRInsight).
+5. La bozza si rivede e si pubblica dal PC, nella sezione «Da Sketch» dell'app della metodica (per la RM: MRInsight, `rm.structurad.it/#/sketch`).
 
 Le bozze con copia e incolla usano l'abbonamento a Claude e non costano nulla in più.
 In futuro si potranno attivare le bozze automatiche con l'API (Edge Function `sketch-bozza` nel repository MRInsight), a pagamento sulla Console di Anthropic.
