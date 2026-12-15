@@ -236,7 +236,8 @@ function disegnaGiorno(anima = true, dir = 0) {
     box.querySelectorAll('[data-tipo]').forEach((x) => { const s = x === b; x.classList.toggle('sel', s); x.setAttribute('aria-checked', String(s)); });
     const inp = box.querySelector('#testoVoce');
     inp.placeholder = SEGNAPOSTO[st.tipo];
-    inp.focus();
+    b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: riduciMovimento() ? 'auto' : 'smooth' });
+    inp.focus({ preventScroll: true });
   }));
   box.querySelector('#formSegna').addEventListener('submit', (e) => { e.preventDefault(); aggiungi(false); });
   box.querySelectorAll('.voce').forEach((li) => {
