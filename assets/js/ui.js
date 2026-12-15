@@ -1,6 +1,6 @@
 // Piccole utilità di interfaccia.
 
-const LOGO_URL = new URL('../img/structurad-logo.svg', import.meta.url);
+const LOGO_URL = new URL('../img/sketch-logo.svg', import.meta.url);
 
 export const riduciMovimento = () =>
   window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,7 +8,7 @@ export const riduciMovimento = () =>
 /** Testo sicuro da mettere in un template HTML. */
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/** Inserisce il logo StructuRad (SVG inline, così si può animare il tracciato). */
+/** Inserisce il logo di Sketch, SD a matita (SVG inline, così si può animare il tratto). */
 export async function inserisciLogo(contenitore, { disegna = false } = {}) {
   if (!contenitore) return;
   try {
@@ -20,7 +20,6 @@ export async function inserisciLogo(contenitore, { disegna = false } = {}) {
     svg.setAttribute('aria-hidden', 'true');
     if (disegna && !riduciMovimento()) {
       svg.classList.add('logo-disegna');
-      svg.querySelectorAll('path').forEach((p) => p.setAttribute('pathLength', '1'));
     }
     contenitore.replaceChildren(document.importNode(svg, true));
   } catch (_) {
